@@ -14,24 +14,45 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
+
       - name: Preparar pasta www
         run: |
-          mkdir -p www
-          for f in index.html sw.js icon.svg manifest.webmanifest; do
-            [ -f "$f" ] && cp -f "$f" www/
-          done
+          rm -rf www && mkdir -p www
+          cp -f index.html styles.css app.js sw.js manifest.webmanifest icon.svg www/
+          cp -r icons www/
+
       - name: Instalar dependências
         run: npm install
+
       - name: Criar projeto Android
         run: |
           [ -d android ] || npx cap add android
           npx cap sync android
+
+      # Ícone e tela de abertura do app (a partir da pasta assets/)
+      - name: Gerar ícones do app
+        continue-on-error: true
+        run: npx capacitor-assets generate --android
+
+      # Usa sempre a mesma assinatura: assim cada APK novo instala POR CIMA do
+      # anterior, sem precisar desinstalar (e sem perder os dados salvos).
+      - name: Usar chave de assinatura fixa
+        run: |
+          DIR="${ANDROID_USER_HOME:-$HOME/.android}"
+          mkdir -p "$DIR" "$HOME/.android"
+          cp -f android-debug.keystore "$DIR/debug.keystore"
+          cp -f android-debug.keystore "$HOME/.android/debug.keystore"
+
       - name: Compilar APK
         working-directory: android
         run: |
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon
+
+      - name: Renomear APK
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk "WIG-PRICE-v$(node -p "require('./package.json').version").apk"
+
       - uses: actions/upload-artifact@v4
         with:
           name: WIG-PRICE-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          path: WIG-PRICE-v*.apk

@@ -1,14 +1,22 @@
 {
   "name": "WIG PRICE — Precificação de Wigs",
   "short_name": "WIG PRICE",
-  "description": "Gerenciador de custos e precificação para wigs e perucas de cosplay.",
+  "description": "Custos, orçamentos e precificação para wigs e perucas de cosplay.",
   "lang": "pt-BR",
+  "id": "./",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f7f4fb",
+  "orientation": "portrait",
+  "background_color": "#f6f3f9",
   "theme_color": "#7651a8",
   "icons": [
-    {"src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "Novo trabalho", "short_name": "Novo", "url": "./index.html?action=new", "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }] }
   ]
 }

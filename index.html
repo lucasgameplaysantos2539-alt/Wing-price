@@ -1,143 +1,338 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#7651a8"><meta name="description" content="Gerenciador de custos e precificação de wigs e perucas para cosplay"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#7651a8">
+<meta name="description" content="Gerenciador de custos, orçamentos e precificação de wigs e perucas para cosplay">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="WIG PRICE">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <title>WIG PRICE — Precificação de Wigs</title>
-<style>
-:root{--bg:#f7f4fb;--panel:#fff;--ink:#292238;--muted:#786f85;--purple:#7651a8;--purple2:#eee6f8;--line:#e9e2f0;--green:#21845b;--red:#b94b5c;--shadow:0 8px 28px #33204b0d}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-header{background:linear-gradient(120deg,#513477,#8964b7);color:white;padding:22px max(18px,calc((100% - 1180px)/2));display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.brand{font-size:25px;font-weight:850;letter-spacing:1.5px}.brand small{display:block;font-size:12px;font-weight:500;letter-spacing:.3px;opacity:.85}
-nav{display:flex;gap:8px;flex-wrap:wrap}nav button{border:1px solid #ffffff55;background:#ffffff18;color:white;padding:9px 13px;border-radius:12px;cursor:pointer;font-weight:650}nav button.active,nav button:hover{background:white;color:#57377b}
-main{max-width:1180px;margin:24px auto;padding:0 18px 50px}.page{display:none}.page.active{display:block}.head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:8px 0 18px}.head h1{font-size:25px;margin:0}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:17px;box-shadow:var(--shadow)}.metric span{color:var(--muted);font-size:13px}.metric strong{display:block;font-size:25px;margin-top:7px}.metric em{font-style:normal;color:var(--muted);font-size:12px}
-button,.button{font:inherit}.primary,.secondary,.danger{border:0;border-radius:12px;padding:11px 15px;font-weight:700;cursor:pointer}.primary{background:var(--purple);color:white}.secondary{background:var(--purple2);color:#57377b}.danger{background:#fbe9ec;color:var(--red)}button:disabled{opacity:.5;cursor:not-allowed}
-.section{margin-top:18px}.section h2{font-size:17px;margin:0 0 12px}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:5px}.field label{font-size:13px;color:var(--muted);font-weight:650}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px;background:#fff;color:var(--ink);font:inherit}.field textarea{min-height:76px;resize:vertical}.wide{grid-column:1/-1}.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.row .field{flex:1;min-width:120px}
-table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:11px 9px;border-bottom:1px solid var(--line);vertical-align:middle}th{font-size:12px;color:var(--muted);font-weight:700}td{font-size:14px}.tablewrap{overflow:auto}.empty{padding:22px;text-align:center;color:var(--muted)}
-.pill{display:inline-block;padding:4px 8px;border-radius:99px;background:var(--purple2);color:#65458d;font-size:12px;font-weight:700}
-.total{background:#f6f0fc;border:1px solid #e7d9f4;border-radius:14px;padding:15px}.total strong{font-size:25px;color:#59377e}.split{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-.small{font-size:12px}.positive{color:var(--green)}.negative{color:var(--red)}
-dialog{border:0;border-radius:18px;padding:0;width:min(760px,calc(100% - 24px));max-height:90vh;box-shadow:0 20px 70px #20132d55}dialog::backdrop{background:#1d142b88}.modalhead{padding:18px 20px;background:#f7f2fb;display:flex;justify-content:space-between;align-items:center}.modalbody{padding:20px;overflow:auto;max-height:75vh}.close{border:0;background:transparent;font-size:23px;cursor:pointer;color:var(--muted)}
-.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#292238;color:white;padding:11px 16px;border-radius:12px;display:none;z-index:10}
-@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.split{grid-template-columns:1fr}}
-@media(max-width:560px){header{padding:17px}nav{width:100%}nav button{flex:1;padding:9px 6px;font-size:12px}main{padding:0 12px 35px;margin-top:15px}.grid{gap:9px}.metric{padding:12px}.metric strong{font-size:20px}.formgrid{grid-template-columns:1fr}.wide{grid-column:auto}.head h1{font-size:21px}.card{padding:14px}}
-@media print{header,nav,.no-print,.actions,button{display:none!important}body{background:white}main{max-width:none;margin:0;padding:0}.page{display:none!important}#page-quotes{display:block!important}.card{box-shadow:none}}
-</style>
+<link rel="stylesheet" href="styles.css">
 </head>
-<body>
-<header><div class="brand">WIG PRICE <small>Precificação inteligente para trabalhos de cosplay</small></div>
-<nav>
-<button class="active" data-page="dashboard">Início</button><button data-page="materials">Materiais</button><button data-page="jobs">Trabalhos</button><button data-page="quotes">Orçamentos</button><button data-page="settings">Configurações</button>
-</nav></header>
+<body data-page="dashboard">
+
+<header class="topbar">
+  <div class="brand">
+    <span class="logo" id="brandLogo">W</span>
+    <div><b id="brandName">WIG PRICE</b><small>Precificação de wigs e cosplay</small></div>
+  </div>
+  <nav class="nav" id="nav" aria-label="Navegação principal">
+    <button data-page="dashboard" class="active"><i data-icon="home"></i><span>Início</span></button>
+    <button data-page="jobs"><i data-icon="scissors"></i><span>Trabalhos</span></button>
+    <button data-page="clients"><i data-icon="users"></i><span>Clientes</span></button>
+    <button data-page="materials"><i data-icon="box"></i><span>Estoque</span></button>
+    <button data-page="settings"><i data-icon="sliders"></i><span>Ajustes</span></button>
+  </nav>
+</header>
+
 <main>
-<section id="page-dashboard" class="page active">
-<div class="head"><div><h1>Painel financeiro</h1><div class="muted">Acompanhe custos, vendas e resultados.</div></div><button class="primary" onclick="openJob()">＋ Novo trabalho</button></div>
-<div class="grid">
-<div class="card metric"><span>Faturamento recebido</span><strong id="mRevenue">R$ 0,00</strong><em>Trabalhos concluídos/entregues</em></div>
-<div class="card metric"><span>Lucro estimado</span><strong id="mProfit">R$ 0,00</strong><em>Receita menos custos</em></div>
-<div class="card metric"><span>Gastos com materiais</span><strong id="mMaterials">R$ 0,00</strong><em>Materiais consumidos</em></div>
-<div class="card metric"><span>Trabalhos ativos</span><strong id="mActive">0</strong><em>Em orçamento ou produção</em></div>
-</div>
-<div class="section split">
-<div class="card"><h2>Trabalhos recentes</h2><div id="recent"></div></div>
-<div class="card"><h2>Meta mensal</h2><div class="muted small">Faturamento registrado no mês atual</div><h2 id="goalProgress" style="font-size:27px;margin:10px 0">R$ 0,00</h2><div style="height:10px;background:#eee7f3;border-radius:20px;overflow:hidden"><div id="goalBar" style="height:100%;width:0;background:#8059ac"></div></div><p class="muted small" id="goalText"></p></div>
-</div>
-</section>
+  <!-- ===================== INÍCIO ===================== -->
+  <section id="page-dashboard" class="page active">
+    <div class="head">
+      <div><h1 id="hello">Olá!</h1><p class="muted" id="monthLabel"></p></div>
+      <button class="btn primary hide-mobile" data-act="new-job"><i data-icon="plus"></i>Novo trabalho</button>
+    </div>
+    <div id="alerts"></div>
+    <div class="metrics">
+      <div class="card metric accent"><span>Faturamento do mês</span><strong id="mRevenue">R$ 0,00</strong><em id="mRevenueSub">Trabalhos concluídos</em></div>
+      <div class="card metric"><span>Lucro do mês</span><strong id="mProfit">R$ 0,00</strong><em id="mProfitSub">Depois de custos e taxas</em></div>
+      <div class="card metric"><span>A receber</span><strong id="mReceivable">R$ 0,00</strong><em id="mReceivableSub">Sinais e saldos pendentes</em></div>
+      <div class="card metric"><span>Trabalhos ativos</span><strong id="mActive">0</strong><em id="mActiveSub">Orçamento ou produção</em></div>
+    </div>
+    <div class="split">
+      <div class="card">
+        <div class="card-head"><h2>Próximas entregas</h2><button class="link" data-act="go" data-id="jobs">Ver todos</button></div>
+        <div id="upcoming" class="mini-list"></div>
+      </div>
+      <div class="card">
+        <h2>Meta do mês</h2>
+        <div class="spread"><strong id="goalValue" style="font-size:24px">R$ 0,00</strong><span class="pill plain s-deliv" id="goalPct">0%</span></div>
+        <div class="progress" style="margin:12px 0 8px"><div id="goalBar" style="width:0"></div></div>
+        <p class="muted small" id="goalText"></p>
+        <p class="muted small" id="goalMats"></p>
+      </div>
+    </div>
+    <div class="card section">
+      <div class="card-head"><h2>Movimentação recente</h2></div>
+      <div id="recent" class="mini-list"></div>
+    </div>
+  </section>
 
-<section id="page-materials" class="page">
-<div class="head"><div><h1>Materiais e estoque</h1><div class="muted">Cadastre uma vez e reutilize nos trabalhos.</div></div><button class="primary" onclick="openMaterial()">＋ Cadastrar material</button></div>
-<div class="card"><div class="tablewrap"><table><thead><tr><th>Material</th><th>Compra</th><th>Quantidade</th><th>Custo unitário</th><th>Estoque</th><th></th></tr></thead><tbody id="materialsTable"></tbody></table></div><div id="materialsEmpty" class="empty">Nenhum material cadastrado ainda.</div></div>
-</section>
+  <!-- ===================== TRABALHOS ===================== -->
+  <section id="page-jobs" class="page">
+    <div class="head">
+      <div><h1>Trabalhos</h1><p class="muted" id="jobsCount"></p></div>
+      <div class="row">
+        <div class="seg" id="viewToggle">
+          <button data-view="list"><i data-icon="list"></i>Lista</button>
+          <button data-view="board"><i data-icon="columns"></i>Quadro</button>
+        </div>
+        <button class="btn primary hide-mobile" data-act="new-job"><i data-icon="plus"></i>Novo</button>
+      </div>
+    </div>
+    <label class="searchbar"><i data-icon="search"></i><input id="jobSearch" type="search" placeholder="Buscar personagem, cliente ou serviço" aria-label="Buscar trabalhos"></label>
+    <div class="chips" id="jobFilters"></div>
+    <div id="jobsList"></div>
+  </section>
 
-<section id="page-jobs" class="page">
-<div class="head"><div><h1>Meus trabalhos</h1><div class="muted">Cada wig tem seus próprios custos e histórico.</div></div><button class="primary" onclick="openJob()">＋ Novo trabalho</button></div>
-<div class="card"><div class="tablewrap"><table><thead><tr><th>Cliente / personagem</th><th>Status</th><th>Tempo</th><th>Custo</th><th>Preço sugerido</th><th></th></tr></thead><tbody id="jobsTable"></tbody></table></div><div id="jobsEmpty" class="empty">Nenhum trabalho cadastrado.</div></div>
-</section>
+  <!-- ===================== CLIENTES ===================== -->
+  <section id="page-clients" class="page">
+    <div class="head">
+      <div><h1>Clientes</h1><p class="muted" id="clientsCount"></p></div>
+      <button class="btn primary hide-mobile" data-act="new-client"><i data-icon="plus"></i>Novo cliente</button>
+    </div>
+    <label class="searchbar"><i data-icon="search"></i><input id="clientSearch" type="search" placeholder="Buscar cliente" aria-label="Buscar clientes"></label>
+    <div id="clientsList" class="list"></div>
+  </section>
 
-<section id="page-quotes" class="page">
-<div class="head"><div><h1>Orçamentos</h1><div class="muted">Gere uma proposta limpa para enviar ao cliente.</div></div><button class="secondary no-print" onclick="window.print()">Imprimir / Salvar PDF</button></div>
-<div class="card" id="quotePanel"><div class="empty">Selecione um trabalho na lista de trabalhos e clique em “Orçamento”.</div></div>
-</section>
+  <!-- ===================== ESTOQUE ===================== -->
+  <section id="page-materials" class="page">
+    <div class="head">
+      <div><h1>Materiais e estoque</h1><p class="muted" id="materialsCount">Cadastre uma vez e reutilize nos trabalhos.</p></div>
+      <button class="btn primary hide-mobile" data-act="new-material"><i data-icon="plus"></i>Cadastrar material</button>
+    </div>
+    <label class="searchbar"><i data-icon="search"></i><input id="materialSearch" type="search" placeholder="Buscar material" aria-label="Buscar materiais"></label>
+    <div id="materialsList" class="list"></div>
+  </section>
 
-<section id="page-settings" class="page">
-<div class="head"><div><h1>Configurações</h1><div class="muted">Defina os valores padrão do seu negócio.</div></div></div>
-<div class="card"><div class="formgrid">
-<div class="field"><label>Valor padrão da hora (R$)</label><input id="sHourly" type="number" min="0" step=".01"></div>
-<div class="field"><label>Margem de lucro padrão (%)</label><input id="sMargin" type="number" min="0" max="90" step=".5"></div>
-<div class="field"><label>Despesas operacionais padrão (R$ por trabalho)</label><input id="sOverhead" type="number" min="0" step=".01"></div>
-<div class="field"><label>Taxa de pagamento (%)</label><input id="sFee" type="number" min="0" max="50" step=".1"></div>
-<div class="field"><label>Meta mensal (R$)</label><input id="sGoal" type="number" min="0" step=".01"></div>
-<div class="field"><label>Nome profissional / marca</label><input id="sBrand" placeholder="Ex.: Ateliê ..."></div>
-</div><div class="actions"><button class="primary" onclick="saveSettings()">Salvar configurações</button><button class="secondary" onclick="exportBackup()">Exportar backup</button><label class="secondary" style="cursor:pointer">Importar backup <input type="file" accept="application/json" onchange="importBackup(event)" hidden></label></div><p class="muted small">Os dados ficam salvos neste navegador e aparelho. Exporte backups regularmente para não perder seus registros.</p></div>
-</section>
+  <!-- ===================== AJUSTES ===================== -->
+  <section id="page-settings" class="page">
+    <div class="head"><div><h1>Ajustes</h1><p class="muted">As alterações são salvas automaticamente.</p></div></div>
+    <div class="settings-grid">
+      <div class="card">
+        <h2>Minha marca</h2>
+        <div class="row" style="margin-bottom:12px;gap:14px">
+          <div class="logo-prev" id="logoPrev">Logo</div>
+          <div class="row">
+            <label class="btn soft sm"><i data-icon="image"></i>Escolher logo<input type="file" accept="image/*" id="logoInput" hidden></label>
+            <button class="btn ghost sm" data-act="remove-logo">Remover</button>
+          </div>
+        </div>
+        <div class="formgrid">
+          <div class="field wide"><label for="sBrand">Nome profissional / ateliê</label><input id="sBrand" data-set="brand" placeholder="Ex.: Ateliê da Ana"></div>
+          <div class="field"><label for="sPhone">Seu WhatsApp</label><input id="sPhone" data-set="phone" type="tel" inputmode="tel" placeholder="(11) 99999-9999"></div>
+          <div class="field"><label for="sColor">Cor da marca</label><input id="sColor" data-set="brandColor" type="color"></div>
+          <div class="field wide"><label for="sPix">Chave Pix (aparece no orçamento)</label><input id="sPix" data-set="pix" placeholder="CPF, e-mail, telefone ou chave aleatória"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Preços padrão</h2>
+        <div class="formgrid">
+          <div class="field"><label for="sHourly">Valor da hora (R$)</label><input id="sHourly" data-set="hourly" type="number" inputmode="decimal" min="0" step=".01"></div>
+          <div class="field"><label for="sMargin">Margem de lucro (%)</label><input id="sMargin" data-set="margin" type="number" inputmode="decimal" min="0" max="90" step=".5"></div>
+          <div class="field"><label for="sOverhead">Despesas extras por trabalho (R$)</label><input id="sOverhead" data-set="overhead" type="number" inputmode="decimal" min="0" step=".01"></div>
+          <div class="field"><label for="sRound">Arredondar preço para cima</label>
+            <select id="sRound" data-set="round"><option value="0">Não arredondar</option><option value="1">R$ 1 em R$ 1</option><option value="5">R$ 5 em R$ 5</option><option value="10">R$ 10 em R$ 10</option></select></div>
+          <div class="field"><label for="sDeposit">Sinal pedido (%)</label><input id="sDeposit" data-set="depositPct" type="number" inputmode="decimal" min="0" max="100" step="5"></div>
+          <div class="field"><label for="sGoal">Meta mensal (R$)</label><input id="sGoal" data-set="goal" type="number" inputmode="decimal" min="0" step="50"></div>
+        </div>
+        <p class="hint">Despesas extras: embalagem, energia, deslocamento… valor sugerido em cada trabalho novo.</p>
+      </div>
+
+      <div class="card">
+        <h2>Calculadora do valor da hora</h2>
+        <p class="muted small">Descubra quanto cobrar por hora para ganhar o que você quer no mês.</p>
+        <div class="formgrid">
+          <div class="field"><label for="sIncome">Quero ganhar por mês (R$)</label><input id="sIncome" data-set="desiredIncome" type="number" inputmode="decimal" min="0" step="50"></div>
+          <div class="field"><label for="sFixed">Custos fixos do mês (R$)</label><input id="sFixed" data-set="fixedCosts" type="number" inputmode="decimal" min="0" step="10"></div>
+          <div class="field wide"><label for="sHoursMonth">Horas trabalhadas por mês</label><input id="sHoursMonth" data-set="hoursMonth" type="number" inputmode="decimal" min="1" step="1"></div>
+        </div>
+        <div class="calc-result"><div><span class="muted small">Valor da hora ideal</span><br><strong id="hourlyIdeal">R$ 0,00</strong></div><button class="btn primary sm" data-act="use-hourly">Usar este valor</button></div>
+      </div>
+
+      <div class="card">
+        <h2>Formas de pagamento e taxas</h2>
+        <p class="muted small">A taxa é descontada no cálculo do preço. Marque a forma mais usada como padrão.</p>
+        <div id="pmList" style="margin-top:12px"></div>
+        <button class="btn soft sm" data-act="pm-add"><i data-icon="plus"></i>Adicionar forma</button>
+      </div>
+
+      <div class="card">
+        <h2>Orçamento</h2>
+        <div class="formgrid">
+          <div class="field"><label for="sValidity">Validade (dias)</label><input id="sValidity" data-set="validityDays" type="number" inputmode="numeric" min="0" step="1"></div>
+          <div class="field"><label for="sTheme">Aparência</label><select id="sTheme" data-set="theme"><option value="auto">Automática</option><option value="light">Clara</option><option value="dark">Escura</option></select></div>
+          <div class="field wide"><label for="sTerms">Condições de pagamento</label><textarea id="sTerms" data-set="terms" placeholder="Ex.: 50% de sinal para iniciar e o restante na entrega."></textarea></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Backup dos dados</h2>
+        <p class="muted small">Os dados ficam salvos só neste aparelho. Faça backup com frequência e guarde o arquivo no Google Drive ou WhatsApp.</p>
+        <p class="small" id="backupInfo"></p>
+        <p class="small muted" id="storageInfo"></p>
+        <div class="row" style="margin-top:10px">
+          <button class="btn primary" data-act="export"><i data-icon="download"></i>Fazer backup</button>
+          <label class="btn soft"><i data-icon="upload"></i>Restaurar backup<input type="file" accept="application/json,.json" id="importInput" hidden></label>
+        </div>
+        <p class="hint" id="versionInfo"></p>
+      </div>
+    </div>
+  </section>
 </main>
 
-<dialog id="materialModal"><div class="modalhead"><b id="materialTitle">Cadastrar material</b><button class="close" onclick="closeModal('materialModal')">×</button></div><div class="modalbody">
-<input id="matId" type="hidden"><div class="formgrid">
-<div class="field"><label>Nome do material</label><input id="matName" placeholder="Ex.: Fixador extra forte"></div>
-<div class="field"><label>Categoria</label><select id="matCategory"><option>Fixadores e sprays</option><option>Colas e gel</option><option>Fios e extensões</option><option>Ferramentas</option><option>Acessórios</option><option>Outros</option></select></div>
-<div class="field"><label>Preço pago (R$)</label><input id="matPrice" type="number" min="0" step=".01"></div>
-<div class="field"><label>Quantidade comprada</label><input id="matQty" type="number" min=".001" step="any" placeholder="Ex.: 400"></div>
-<div class="field"><label>Unidade</label><select id="matUnit"><option value="ml">ml</option><option value="g">g</option><option value="un">unidades</option><option value="m">metros</option><option value="cm">cm</option></select></div>
-<div class="field"><label>Estoque atual (mesma unidade)</label><input id="matStock" type="number" min="0" step="any"></div>
-</div><div class="actions"><button class="primary" onclick="saveMaterial()">Salvar material</button></div></div></dialog>
+<button class="fab" id="fab" aria-label="Adicionar"><i data-icon="plus"></i></button>
 
-<dialog id="jobModal"><div class="modalhead"><b id="jobTitle">Novo trabalho</b><button class="close" onclick="closeModal('jobModal')">×</button></div><div class="modalbody">
-<input id="jobId" type="hidden">
-<div class="formgrid">
-<div class="field"><label>Cliente</label><input id="jobClient" placeholder="Nome do cliente"></div><div class="field"><label>Personagem / wig</label><input id="jobName" placeholder="Ex.: personagem ou descrição"></div>
-<div class="field"><label>Tipo de serviço</label><input id="jobType" placeholder="Estilização, corte, modelagem..."></div><div class="field"><label>Dificuldade</label><select id="jobDifficulty"><option>Fácil</option><option selected>Médio</option><option>Difícil</option><option>Extremo</option></select></div>
-<div class="field"><label>Status</label><select id="jobStatus"><option>Orçamento</option><option>Aguardando aprovação</option><option>Em produção</option><option>Concluído</option><option>Entregue</option></select></div><div class="field"><label>Prazo de entrega</label><input id="jobDue" type="date"></div>
-<div class="field"><label>Horas trabalhadas</label><input id="jobHours" type="number" min="0" step=".25" value="0"></div><div class="field"><label>Valor da hora (R$)</label><input id="jobHourly" type="number" min="0" step=".01"></div>
-<div class="field"><label>Despesas extras (R$)</label><input id="jobExtra" type="number" min="0" step=".01" value="0"></div><div class="field"><label>Margem desejada (%)</label><input id="jobMargin" type="number" min="0" max="90" step=".5"></div>
-<div class="field wide"><label>Descrição / observações</label><textarea id="jobNotes" placeholder="Detalhes combinados com o cliente..."></textarea></div>
-</div>
-<div class="section"><h2>Materiais utilizados</h2><div class="row"><div class="field"><label>Material</label><select id="useMaterial"></select></div><div class="field"><label>Quantidade utilizada</label><input id="useQty" type="number" min=".001" step="any" placeholder="Ex.: 40"></div><button class="secondary" style="align-self:end" onclick="addMaterialUse()">Adicionar</button></div><div id="jobMaterials"></div></div>
-<div class="section total"><div class="row" style="justify-content:space-between"><span>Custo de materiais</span><b id="calcMaterials">R$ 0,00</b></div><div class="row" style="justify-content:space-between"><span>Mão de obra</span><b id="calcLabor">R$ 0,00</b></div><div class="row" style="justify-content:space-between"><span>Despesas extras</span><b id="calcExtra">R$ 0,00</b></div><div class="row" style="justify-content:space-between"><span>Custo total</span><b id="calcCost">R$ 0,00</b></div><hr style="border:0;border-top:1px solid #dfd1eb"><div class="row" style="justify-content:space-between"><span>Preço sugerido (margem + taxa)</span><strong id="calcPrice">R$ 0,00</strong></div><div class="small muted" id="calcProfit"></div></div>
-<div class="actions"><button class="primary" onclick="saveJob()">Salvar trabalho</button><button class="secondary" onclick="calculateJob()">Atualizar cálculo</button></div>
-</div></dialog>
-<div class="toast" id="toast"></div>
-<script>
-const KEY='wigprice_v1';
-let db=load(), draftUses=[];
-function defaults(){return {materials:[],jobs:[],settings:{hourly:20,margin:25,overhead:0,fee:0,goal:1000,brand:''}}}
-function load(){try{return JSON.parse(localStorage.getItem(KEY))||defaults()}catch(e){return defaults()}}
-function persist(){localStorage.setItem(KEY,JSON.stringify(db));render()}
-const money=n=>(Number(n)||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
-const num=id=>Number(document.getElementById(id).value)||0;
-const el=id=>document.getElementById(id);
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function toast(t){let x=el('toast');x.textContent=t;x.style.display='block';setTimeout(()=>x.style.display='none',2400)}
-function showPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id==='page-'+p));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===p));if(p==='quotes')renderQuotes()}
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
-function openModal(id){el(id).showModal()}function closeModal(id){el(id).close()}
-function unitCost(m){return m.qty>0?m.price/m.qty:0}
-function openMaterial(m=null){el('materialTitle').textContent=m?'Editar material':'Cadastrar material';el('matId').value=m?.id||'';el('matName').value=m?.name||'';el('matCategory').value=m?.category||'Outros';el('matPrice').value=m?.price??'';el('matQty').value=m?.qty??'';el('matUnit').value=m?.unit||'ml';el('matStock').value=m?.stock??m?.qty??'';openModal('materialModal')}
-function saveMaterial(){let id=el('matId').value,name=el('matName').value.trim(),price=num('matPrice'),qty=num('matQty'),stock=num('matStock');if(!name||qty<=0||price<0){toast('Preencha nome, preço e quantidade corretamente.');return}let obj={id:id||crypto.randomUUID(),name,category:el('matCategory').value,price,qty,unit:el('matUnit').value,stock};let i=db.materials.findIndex(x=>x.id===id);if(i>=0)db.materials[i]=obj;else db.materials.push(obj);persist();closeModal('materialModal');toast('Material salvo!')}
-function deleteMaterial(id){if(!confirm('Excluir este material? Os registros de trabalhos anteriores serão mantidos.'))return;db.materials=db.materials.filter(x=>x.id!==id);persist()}
-function openJob(j=null){draftUses=j?JSON.parse(JSON.stringify(j.uses||[])):[];el('jobTitle').textContent=j?'Editar trabalho':'Novo trabalho';el('jobId').value=j?.id||'';el('jobClient').value=j?.client||'';el('jobName').value=j?.name||'';el('jobType').value=j?.type||'';el('jobDifficulty').value=j?.difficulty||'Médio';el('jobStatus').value=j?.status||'Orçamento';el('jobDue').value=j?.due||'';el('jobHours').value=j?.hours??0;el('jobHourly').value=j?.hourly??db.settings.hourly;el('jobExtra').value=j?.extra??db.settings.overhead;el('jobMargin').value=j?.margin??db.settings.margin;el('jobNotes').value=j?.notes||'';fillMaterialSelect();renderDraft();calculateJob();openModal('jobModal')}
-function fillMaterialSelect(){el('useMaterial').innerHTML='<option value="">Selecione um material</option>'+db.materials.map(m=>`<option value="${m.id}">${esc(m.name)} — ${money(unitCost(m))}/${m.unit}</option>`).join('')}
-function addMaterialUse(){let id=el('useMaterial').value,qty=num('useQty'),m=db.materials.find(x=>x.id===id);if(!m||qty<=0){toast('Selecione um material e informe a quantidade.');return}draftUses.push({materialId:id,name:m.name,qty,unit:m.unit,unitCost:unitCost(m)});el('useQty').value='';renderDraft();calculateJob()}
-function removeUse(i){draftUses.splice(i,1);renderDraft();calculateJob()}
-function draftCost(){return draftUses.reduce((s,u)=>s+u.qty*u.unitCost,0)}
-function renderDraft(){el('jobMaterials').innerHTML=draftUses.length?'<div class="tablewrap"><table><thead><tr><th>Material</th><th>Quantidade</th><th>Custo</th><th></th></tr></thead><tbody>'+draftUses.map((u,i)=>`<tr><td>${esc(u.name)}</td><td>${u.qty} ${esc(u.unit)}</td><td>${money(u.qty*u.unitCost)}</td><td><button class="danger" onclick="removeUse(${i})">Remover</button></td></tr>`).join('')+'</tbody></table></div>':'<div class="empty">Nenhum material adicionado.</div>'}
-function pricing(materials,labor,extra,margin,fee){let cost=materials+labor+extra, f=Math.min(Math.max(fee,0),99)/100, m=Math.min(Math.max(margin,0),99)/100;let price=cost/(1-m)/(1-f);return {cost,price,profit:price*(1-f)-cost}}
-function calculateJob(){let mat=draftCost(),labor=num('jobHours')*num('jobHourly'),extra=num('jobExtra'),p=pricing(mat,labor,extra,num('jobMargin'),db.settings.fee);el('calcMaterials').textContent=money(mat);el('calcLabor').textContent=money(labor);el('calcExtra').textContent=money(extra);el('calcCost').textContent=money(p.cost);el('calcPrice').textContent=money(p.price);el('calcProfit').textContent='Lucro estimado após taxa: '+money(p.profit)+'. A taxa configurada é '+(db.settings.fee||0)+'%.';return p}
-function saveJob(){let client=el('jobClient').value.trim(),name=el('jobName').value.trim();if(!name){toast('Informe o nome do personagem ou da wig.');return}let id=el('jobId').value,old=db.jobs.find(x=>x.id===id),p=calculateJob(),obj={id:id||crypto.randomUUID(),client,name,type:el('jobType').value,difficulty:el('jobDifficulty').value,status:el('jobStatus').value,due:el('jobDue').value,hours:num('jobHours'),hourly:num('jobHourly'),extra:num('jobExtra'),margin:num('jobMargin'),fee:db.settings.fee,notes:el('jobNotes').value,uses:draftUses,materials:p.cost?draftCost():0,labor:num('jobHours')*num('jobHourly'),cost:p.cost,price:p.price,profit:p.profit,created:old?.created||new Date().toISOString(),updated:new Date().toISOString()};let i=db.jobs.findIndex(x=>x.id===id);if(i>=0)db.jobs[i]=obj;else db.jobs.unshift(obj);
-if(old){/* não altera estoque novamente ao editar */}else draftUses.forEach(u=>{let m=db.materials.find(x=>x.id===u.materialId);if(m)m.stock=Math.max(0,m.stock-u.qty)});
-persist();closeModal('jobModal');toast('Trabalho salvo com sucesso!')}
-function editJob(id){let j=db.jobs.find(x=>x.id===id);if(j)openJob(j)}
-function deleteJob(id){if(!confirm('Excluir este trabalho?'))return;db.jobs=db.jobs.filter(x=>x.id!==id);persist()}
-function quoteJob(id){let j=db.jobs.find(x=>x.id===id);if(!j)return;showPage('quotes');el('quotePanel').innerHTML=`<div style="max-width:680px;margin:auto;padding:12px"><div style="text-align:center;border-bottom:2px solid #7651a8;padding-bottom:18px"><div style="font-size:25px;font-weight:850;color:#65438e">${esc(db.settings.brand||'WIG PRICE')}</div><div class="muted">ORÇAMENTO DE SERVIÇO</div></div><div style="margin:22px 0"><b>Cliente:</b> ${esc(j.client||'Não informado')}<br><b>Serviço:</b> ${esc(j.name)}<br><b>Tipo:</b> ${esc(j.type||'Estilização de wig')}<br><b>Prazo:</b> ${j.due?new Date(j.due+'T12:00:00').toLocaleDateString('pt-BR'):'A combinar'}</div><h3>Descrição</h3><p>${esc(j.notes||'Serviço de estilização e finalização de wig para cosplay.')}</p><div style="background:#f6f0fc;padding:18px;border-radius:12px;margin:22px 0"><div class="muted">VALOR TOTAL DO SERVIÇO</div><div style="font-size:32px;font-weight:850;color:#59377e">${money(j.price)}</div></div><p><b>Condições de pagamento:</b> A combinar com a profissional.</p><p class="muted small">Orçamento sujeito à aprovação. Materiais e custos internos não são discriminados neste documento.</p><div style="text-align:center;margin-top:35px;border-top:1px solid #ddd;padding-top:15px" class="muted small">Obrigada pela preferência!</div></div>`}
-function renderQuotes(){ }
-function render(){renderDashboard();renderMaterials();renderJobs();fillMaterialSelect()}
-function renderDashboard(){let done=db.jobs.filter(j=>['Concluído','Entregue'].includes(j.status));let revenue=done.reduce((s,j)=>s+j.price,0),profit=done.reduce((s,j)=>s+j.profit,0),mats=done.reduce((s,j)=>s+j.materials,0),active=db.jobs.filter(j=>!['Concluído','Entregue'].includes(j.status)).length;el('mRevenue').textContent=money(revenue);el('mProfit').textContent=money(profit);el('mMaterials').textContent=money(mats);el('mActive').textContent=active;el('recent').innerHTML=db.jobs.length?db.jobs.slice(0,5).map(j=>`<div class="row" style="justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line)"><div><b>${esc(j.name)}</b><div class="muted small">${esc(j.client||'Sem cliente')} · ${esc(j.status)}</div></div><b>${money(j.price)}</b></div>`).join(''):'<div class="empty">Seus trabalhos aparecerão aqui.</div>';let goal=db.settings.goal||0,pct=goal?Math.min(100,revenue/goal*100):0;el('goalProgress').textContent=money(revenue);el('goalBar').style.width=pct+'%';el('goalText').textContent=goal?'Meta: '+money(goal)+' · '+pct.toFixed(0)+'% alcançado':'Defina uma meta nas configurações.'}
-function renderMaterials(){el('materialsTable').innerHTML=db.materials.map(m=>`<tr><td><b>${esc(m.name)}</b><div class="muted small">${esc(m.category)}</div></td><td>${money(m.price)}</td><td>${m.qty} ${esc(m.unit)}</td><td>${money(unitCost(m))}/${esc(m.unit)}</td><td>${m.stock} ${esc(m.unit)}</td><td><button class="secondary" onclick="openMaterial(db.materials.find(x=>x.id==='${m.id}'))">Editar</button> <button class="danger" onclick="deleteMaterial('${m.id}')">×</button></td></tr>`).join('');el('materialsEmpty').style.display=db.materials.length?'none':'block'}
-function renderJobs(){el('jobsTable').innerHTML=db.jobs.map(j=>`<tr><td><b>${esc(j.name)}</b><div class="muted small">${esc(j.client||'Sem cliente')}</div></td><td><span class="pill">${esc(j.status)}</span></td><td>${j.hours}h</td><td>${money(j.cost)}</td><td><b>${money(j.price)}</b></td><td><div class="row"><button class="secondary" onclick="editJob('${j.id}')">Editar</button><button class="secondary" onclick="quoteJob('${j.id}')">Orçamento</button><button class="danger" onclick="deleteJob('${j.id}')">×</button></div></td></tr>`).join('');el('jobsEmpty').style.display=db.jobs.length?'none':'block'}
-function saveSettings(){db.settings={hourly:num('sHourly'),margin:num('sMargin'),overhead:num('sOverhead'),fee:num('sFee'),goal:num('sGoal'),brand:el('sBrand').value.trim()};persist();toast('Configurações salvas!')}
-function fillSettings(){el('sHourly').value=db.settings.hourly;el('sMargin').value=db.settings.margin;el('sOverhead').value=db.settings.overhead;el('sFee').value=db.settings.fee;el('sGoal').value=db.settings.goal;el('sBrand').value=db.settings.brand||''}
-function exportBackup(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='wig-price-backup.json';a.click();URL.revokeObjectURL(a.href)}
-function importBackup(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!Array.isArray(x.materials)||!Array.isArray(x.jobs)||!x.settings)throw Error();if(!confirm('Importar backup substituirá os dados atuais. Continuar?'))return;db=x;persist();fillSettings();toast('Backup importado!')}catch(err){toast('Arquivo de backup inválido.')}};r.readAsText(f);e.target.value=''}
-fillSettings();render();
-</script>
-<script>if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {})); }</script>
-</body></html>
+<!-- ===================== DIÁLOGO: EDITAR TRABALHO ===================== -->
+<dialog id="jobModal">
+  <div class="dhead"><b id="jobTitle">Novo trabalho</b><button class="icon-btn" data-act="close" aria-label="Fechar">×</button></div>
+  <div class="dbody">
+    <input type="hidden" id="jobId">
+    <div class="formgrid">
+      <div class="field"><label for="jobName">Personagem / wig *</label><input id="jobName" placeholder="Ex.: personagem ou descrição"></div>
+      <div class="field"><label for="jobType">Tipo de serviço</label><input id="jobType" list="typeList" placeholder="Estilização, corte, modelagem..."></div>
+      <div class="field"><label for="jobClient">Cliente</label><input id="jobClient" list="clientList" autocomplete="off" placeholder="Nome do cliente"></div>
+      <div class="field"><label for="jobPhone">WhatsApp do cliente</label><input id="jobPhone" type="tel" inputmode="tel" placeholder="(11) 99999-9999"></div>
+      <div class="field"><label for="jobStatus">Status</label><select id="jobStatus"></select></div>
+      <div class="field"><label for="jobDue">Prazo de entrega</label><input id="jobDue" type="date"></div>
+      <div class="field"><label for="jobDifficulty">Dificuldade</label><select id="jobDifficulty"><option>Fácil</option><option>Médio</option><option>Difícil</option><option>Extremo</option></select></div>
+      <div class="field"><label for="jobPay">Forma de pagamento</label><select id="jobPay"></select></div>
+      <div class="field wide"><label for="jobNotes">Descrição / observações</label><textarea id="jobNotes" placeholder="Detalhes combinados com o cliente..."></textarea></div>
+    </div>
+
+    <h3 class="sub">Tempo e custos</h3>
+    <div class="formgrid four">
+      <div class="field"><label for="jobHours">Horas</label><input id="jobHours" type="number" inputmode="decimal" min="0" step=".25"></div>
+      <div class="field"><label for="jobHourly">Valor da hora</label><input id="jobHourly" type="number" inputmode="decimal" min="0" step=".01"></div>
+      <div class="field"><label for="jobExtra">Despesas extras</label><input id="jobExtra" type="number" inputmode="decimal" min="0" step=".01"></div>
+      <div class="field"><label for="jobMargin">Margem (%)</label><input id="jobMargin" type="number" inputmode="decimal" min="0" max="90" step=".5"></div>
+    </div>
+    <p class="hint" id="jobTimerHint">Dica: use o cronômetro na tela do trabalho para contar as horas sozinho.</p>
+
+    <h3 class="sub">Materiais utilizados</h3>
+    <div class="add-use">
+      <select id="useMaterial" class="input" aria-label="Material"></select>
+      <input id="useQty" class="input" type="number" inputmode="decimal" min="0" step="any" placeholder="Qtd." aria-label="Quantidade utilizada">
+      <button class="btn soft" data-act="add-use"><i data-icon="plus"></i>Adicionar</button>
+    </div>
+    <div id="useHint" class="hint"></div>
+    <div id="jobMaterials" class="uses"></div>
+
+    <div class="calc">
+      <div class="line"><span>Materiais</span><b id="calcMaterials">R$ 0,00</b></div>
+      <div class="line"><span>Mão de obra</span><b id="calcLabor">R$ 0,00</b></div>
+      <div class="line"><span>Despesas extras</span><b id="calcExtra">R$ 0,00</b></div>
+      <div class="line total"><span>Custo total</span><b id="calcCost">R$ 0,00</b></div>
+      <div class="price"><span>Preço sugerido</span><strong id="calcPrice">R$ 0,00</strong></div>
+      <div class="hint" id="calcInfo"></div>
+    </div>
+
+    <h3 class="sub">Valor e pagamento</h3>
+    <div class="formgrid">
+      <div class="field"><label for="jobFinal">Valor fechado com o cliente (R$)</label>
+        <div class="input-btn"><input id="jobFinal" type="number" inputmode="decimal" min="0" step=".01" placeholder="Igual ao sugerido"><button class="btn soft sm" data-act="use-suggested">Usar sugerido</button></div></div>
+      <div class="field"><label for="jobPaid">Já recebido (R$)</label><input id="jobPaid" type="number" inputmode="decimal" min="0" step=".01" placeholder="0,00"></div>
+    </div>
+    <div class="hint" id="calcFinal"></div>
+  </div>
+  <div class="dfoot">
+    <button class="btn ghost" data-act="close">Cancelar</button>
+    <button class="btn primary" data-act="save-job">Salvar trabalho</button>
+  </div>
+</dialog>
+
+<!-- ===================== DIÁLOGO: DETALHE DO TRABALHO ===================== -->
+<dialog id="detailModal">
+  <div class="dhead"><b id="detailTitle">Trabalho</b><button class="icon-btn" data-act="close" aria-label="Fechar">×</button></div>
+  <div class="dbody" id="detailBody"></div>
+  <div class="dfoot">
+    <button class="btn danger" data-act="delete-job" id="detailDelete"><i data-icon="trash"></i></button>
+    <button class="btn soft" data-act="edit-job" id="detailEdit"><i data-icon="edit"></i>Editar</button>
+    <button class="btn primary" data-act="quote" id="detailQuote"><i data-icon="file"></i>Orçamento</button>
+  </div>
+</dialog>
+
+<!-- ===================== DIÁLOGO: ORÇAMENTO ===================== -->
+<dialog id="quoteModal">
+  <div class="dhead"><b>Orçamento para o cliente</b><button class="icon-btn" data-act="close" aria-label="Fechar">×</button></div>
+  <div class="dbody"><div id="quoteDoc"></div><p class="hint">Custos internos (materiais, horas e margem) não aparecem para o cliente.</p></div>
+  <div class="dfoot">
+    <button class="btn ghost" data-act="print-quote" id="printBtn"><i data-icon="printer"></i>Imprimir / PDF</button>
+    <button class="btn soft" data-act="quote-image"><i data-icon="image"></i>Imagem</button>
+    <button class="btn wa" data-act="quote-wa"><i data-icon="message"></i>WhatsApp</button>
+  </div>
+</dialog>
+
+<!-- ===================== DIÁLOGO: MATERIAL ===================== -->
+<dialog id="materialModal" class="narrow">
+  <div class="dhead"><b id="materialTitle">Cadastrar material</b><button class="icon-btn" data-act="close" aria-label="Fechar">×</button></div>
+  <div class="dbody">
+    <input id="matId" type="hidden">
+    <div class="formgrid">
+      <div class="field wide"><label for="matName">Nome do material *</label><input id="matName" placeholder="Ex.: Fixador extra forte"></div>
+      <div class="field"><label for="matCategory">Categoria</label><select id="matCategory"><option>Fixadores e sprays</option><option>Colas e gel</option><option>Fios e extensões</option><option>Wigs base</option><option>Tintas</option><option>Ferramentas</option><option>Acessórios</option><option>Outros</option></select></div>
+      <div class="field"><label for="matUnit">Unidade</label><select id="matUnit"><option value="ml">ml</option><option value="g">g</option><option value="un">unidades</option><option value="m">metros</option><option value="cm">cm</option></select></div>
+      <div class="field"><label for="matPrice">Preço pago (R$) *</label><input id="matPrice" type="number" inputmode="decimal" min="0" step=".01"></div>
+      <div class="field"><label for="matQty">Quantidade da embalagem *</label><input id="matQty" type="number" inputmode="decimal" min="0" step="any" placeholder="Ex.: 400"></div>
+      <div class="field"><label for="matStock">Estoque atual</label><input id="matStock" type="number" inputmode="decimal" step="any"></div>
+      <div class="field"><label for="matMin">Avisar quando abaixo de</label><input id="matMin" type="number" inputmode="decimal" min="0" step="any" placeholder="Ex.: 50"></div>
+    </div>
+    <p class="hint" id="matUnitInfo"></p>
+  </div>
+  <div class="dfoot"><button class="btn ghost" data-act="close">Cancelar</button><button class="btn primary" data-act="save-material">Salvar material</button></div>
+</dialog>
+
+<!-- ===================== DIÁLOGO: COMPREI MAIS ===================== -->
+<dialog id="restockModal" class="narrow">
+  <div class="dhead"><b id="restockTitle">Comprei mais</b><button class="icon-btn" data-act="close" aria-label="Fechar">×</button></div>
+  <div class="dbody">
+    <input id="rsId" type="hidden">
+    <div class="formgrid">
+      <div class="field"><label for="rsQty">Quantidade comprada</label><input id="rsQty" type="number" inputmode="decimal" min="0" step="any"></div>
+      <div class="field"><label for="rsPrice">Valor pago (R$)</label><input id="rsPrice" type="number" inputmode="decimal" min="0" step=".01"></div>
+    </div>
+    <p class="hint" id="rsInfo">O estoque é somado e o custo por unidade vira a média entre o que já tinha e a compra nova.</p>
+  </div>
+  <div class="dfoot"><button class="btn ghost" data-act="close">Cancelar</button><button class="btn primary" data-act="save-restock">Adicionar ao estoque</button></div>
+</dialog>
+
+<!-- ===================== DIÁLOGO: CLIENTE ===================== -->
+<dialog id="clientModal" class="narrow">
+  <div class="dhead"><b id="clientTitle">Novo cliente</b><button class="icon-btn" data-act="close" aria-label="Fechar">×</button></div>
+  <div class="dbody">
+    <input id="cliId" type="hidden">
+    <div class="formgrid">
+      <div class="field wide"><label for="cliName">Nome *</label><input id="cliName"></div>
+      <div class="field"><label for="cliPhone">WhatsApp</label><input id="cliPhone" type="tel" inputmode="tel" placeholder="(11) 99999-9999"></div>
+      <div class="field"><label for="cliInsta">Instagram</label><input id="cliInsta" placeholder="@usuario"></div>
+      <div class="field wide"><label for="cliNotes">Observações</label><textarea id="cliNotes" placeholder="Preferências, medidas da cabeça, eventos..."></textarea></div>
+    </div>
+    <div id="clientHistory"></div>
+  </div>
+  <div class="dfoot">
+    <button class="btn danger" data-act="delete-client" id="clientDelete"><i data-icon="trash"></i></button>
+    <button class="btn ghost" data-act="close">Cancelar</button>
+    <button class="btn primary" data-act="save-client">Salvar cliente</button>
+  </div>
+</dialog>
+
+<!-- ===================== DIÁLOGO: FOTO ===================== -->
+<dialog id="photoModal">
+  <div class="dhead"><b id="photoTitle">Foto</b><button class="icon-btn" data-act="close" aria-label="Fechar">×</button></div>
+  <div class="dbody"><img id="photoView" class="photo-view" alt=""></div>
+  <div class="dfoot"><button class="btn danger" data-act="delete-photo"><i data-icon="trash"></i>Excluir foto</button><button class="btn ghost" data-act="close">Fechar</button></div>
+</dialog>
+
+<datalist id="clientList"></datalist>
+<datalist id="typeList">
+  <option value="Estilização completa"></option>
+  <option value="Corte e franja"></option>
+  <option value="Modelagem com espetos / arame"></option>
+  <option value="Lavagem e hidratação"></option>
+  <option value="Tingimento"></option>
+  <option value="Manutenção / reparo"></option>
+  <option value="Aplicação de extensões"></option>
+</datalist>
+
+<div id="printArea"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
