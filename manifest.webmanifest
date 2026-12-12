@@ -1,0 +1,14 @@
+{
+  "name": "WIG PRICE — Precificação de Wigs",
+  "short_name": "WIG PRICE",
+  "description": "Gerenciador de custos e precificação para wigs e perucas de cosplay.",
+  "lang": "pt-BR",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f4fb",
+  "theme_color": "#7651a8",
+  "icons": [
+    {"src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}
+  ]
+}

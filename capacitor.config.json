@@ -1,0 +1,8 @@
+{
+  "appId": "br.com.wigprice.app",
+  "appName": "WIG PRICE",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
