@@ -287,3 +287,54 @@ dialog::backdrop{background:#170f2299;backdrop-filter:blur(2px)}
   .quote-doc .qh{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .quote-doc .qtotal{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
+
+/* =================================================================== v2.1 — novidades */
+.tools{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.tool{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 14px;font:inherit;font-weight:700;color:var(--ink);cursor:pointer;box-shadow:var(--shadow);text-align:left}
+.tool svg.i{color:var(--brand-strong);background:var(--brand-soft);border-radius:10px;padding:7px;width:36px;height:36px;box-sizing:border-box}
+.tool:hover{border-color:color-mix(in srgb,var(--brand) 35%,var(--line))}
+.metric.clickable{cursor:pointer}
+.metric.clickable:hover{border-color:color-mix(in srgb,var(--brand) 35%,var(--line))}
+.metric.clickable em::after{content:" ›";font-weight:800}
+.quick-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.tpl-row{display:flex;align-items:center;gap:10px;background:var(--brand-soft);border-radius:14px;padding:10px 12px;margin-bottom:14px}
+.tpl-row label{display:flex;align-items:center;gap:6px;font-weight:700;color:var(--brand-strong);white-space:nowrap;font-size:13.5px}
+.tpl-row label svg.i{width:18px;height:18px}
+.tpl-row select{flex:1;min-width:0}
+.msg-card{border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px;background:var(--panel)}
+.msg-card.suggested{border-color:color-mix(in srgb,var(--brand) 45%,var(--line));background:var(--brand-soft)}
+.msg-text{white-space:pre-wrap;font-size:14px;margin:8px 0 10px;color:var(--ink)}
+.chip.var{padding:4px 9px;font-size:12.5px;margin:2px 0}
+.charge-row{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.charge-row:last-child{border-bottom:0}
+.charge-row .grow{flex:1;min-width:180px;cursor:pointer}
+.charge-row .grow b,.charge-row .grow span{display:block}
+.shop-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.shop-row input{width:22px;height:22px;accent-color:var(--brand);flex:none}
+.shop-row .grow{flex:1;min-width:0}
+.shop-row .grow b,.shop-row .grow span{display:block}
+.bars{display:flex;align-items:flex-end;gap:0;padding-top:10px;overflow-x:auto}
+.bar{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:250px;min-width:38px;border:0;background:transparent;cursor:pointer;padding:0 3px;font:inherit;color:var(--muted)}
+.bar .bf{display:block;width:min(46px,70%);background:var(--brand);border-radius:4px 4px 0 0;transition:filter .15s}
+.bar .bv{font-size:11.5px;font-weight:750;color:var(--ink);margin-bottom:4px;white-space:nowrap;min-height:16px}
+.bar .bl{font-size:11.5px;white-space:nowrap;width:100%;text-align:center;border-top:1px solid var(--line);padding-top:6px;margin-top:0;flex:none}
+.bar:hover .bf,.bar.on .bf{filter:brightness(1.18)}
+.bar.on .bl{color:var(--ink);font-weight:750}
+.bar-tip{min-height:20px;margin-top:4px}
+.rep-table{margin-top:12px}
+.rep-table summary{cursor:pointer;font-weight:700;color:var(--brand-strong);padding:6px 0}
+.rep-table table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:6px}
+.rep-table th,.rep-table td{text-align:right;padding:7px 6px;border-bottom:1px solid var(--line)}
+.rep-table th:first-child,.rep-table td:first-child{text-align:left}
+.rep-table th{color:var(--muted);font-weight:650;font-size:12.5px}
+.news{display:flex;flex-direction:column;gap:12px}
+.news-item{display:flex;gap:12px;align-items:flex-start}
+.news-item .avatar{width:38px;height:38px}
+.news-item .avatar svg.i{width:19px;height:19px}
+.news-item p{margin:2px 0 0}
+@media (max-width:980px){ .tools{grid-template-columns:repeat(2,1fr)} }
+@media (max-width:560px){
+  .tool{padding:10px 11px;font-size:13.5px;gap:8px}
+  .tool svg.i{width:32px;height:32px;padding:6px}
+  .tpl-row{flex-direction:column;align-items:stretch}
+}

@@ -38,10 +38,16 @@
       <button class="btn primary hide-mobile" data-act="new-job"><i data-icon="plus"></i>Novo trabalho</button>
     </div>
     <div id="alerts"></div>
+    <div class="tools" id="quickTools">
+      <button class="tool" data-act="go" data-id="reports"><i data-icon="chart"></i><span>Relatórios</span></button>
+      <button class="tool" data-act="charges"><i data-icon="wallet"></i><span>Cobranças</span></button>
+      <button class="tool" data-act="shopping"><i data-icon="cart"></i><span>Lista de compras</span></button>
+      <button class="tool" data-act="whats-new"><i data-icon="sparkle"></i><span>Novidades</span></button>
+    </div>
     <div class="metrics">
       <div class="card metric accent"><span>Faturamento do mês</span><strong id="mRevenue">R$ 0,00</strong><em id="mRevenueSub">Trabalhos concluídos</em></div>
       <div class="card metric"><span>Lucro do mês</span><strong id="mProfit">R$ 0,00</strong><em id="mProfitSub">Depois de custos e taxas</em></div>
-      <div class="card metric"><span>A receber</span><strong id="mReceivable">R$ 0,00</strong><em id="mReceivableSub">Sinais e saldos pendentes</em></div>
+      <div class="card metric clickable" data-act="charges" role="button" tabindex="0"><span>A receber</span><strong id="mReceivable">R$ 0,00</strong><em id="mReceivableSub">Sinais e saldos pendentes</em></div>
       <div class="card metric"><span>Trabalhos ativos</span><strong id="mActive">0</strong><em id="mActiveSub">Orçamento ou produção</em></div>
     </div>
     <div class="split">
@@ -94,10 +100,37 @@
   <section id="page-materials" class="page">
     <div class="head">
       <div><h1>Materiais e estoque</h1><p class="muted" id="materialsCount">Cadastre uma vez e reutilize nos trabalhos.</p></div>
-      <button class="btn primary hide-mobile" data-act="new-material"><i data-icon="plus"></i>Cadastrar material</button>
+      <div class="row">
+        <button class="btn soft" data-act="shopping"><i data-icon="cart"></i>Lista de compras</button>
+        <button class="btn primary hide-mobile" data-act="new-material"><i data-icon="plus"></i>Cadastrar material</button>
+      </div>
     </div>
     <label class="searchbar"><i data-icon="search"></i><input id="materialSearch" type="search" placeholder="Buscar material" aria-label="Buscar materiais"></label>
     <div id="materialsList" class="list"></div>
+  </section>
+
+  <!-- ===================== RELATÓRIOS (v2.1) ===================== -->
+  <section id="page-reports" class="page">
+    <div class="head">
+      <div><h1>Relatórios</h1><p class="muted">Como o seu ateliê está indo, mês a mês.</p></div>
+      <div class="row">
+        <select id="repRange" class="input" style="width:auto" aria-label="Período">
+          <option value="6">Últimos 6 meses</option><option value="12">Últimos 12 meses</option><option value="year">Este ano</option><option value="all">Tudo</option>
+        </select>
+        <button class="btn soft" data-act="export-csv"><i data-icon="download"></i>Planilha</button>
+      </div>
+    </div>
+    <div class="metrics" id="repMetrics"></div>
+    <div class="card section">
+      <div class="card-head"><h2>Faturamento por mês</h2><span class="muted small">Toque numa barra para ver os valores</span></div>
+      <div id="repChart"></div>
+      <div id="repTable"></div>
+    </div>
+    <div class="split">
+      <div class="card"><h2>Serviços que mais dão lucro</h2><div id="repServices" class="mini-list"></div></div>
+      <div class="card"><h2>Melhores clientes</h2><div id="repClients" class="mini-list"></div></div>
+    </div>
+    <div class="card section"><h2>Materiais que mais gastam</h2><div id="repMaterials" class="mini-list"></div></div>
   </section>
 
   <!-- ===================== AJUSTES ===================== -->
@@ -117,6 +150,7 @@
           <div class="field wide"><label for="sBrand">Nome profissional / ateliê</label><input id="sBrand" data-set="brand" placeholder="Ex.: Ateliê da Ana"></div>
           <div class="field"><label for="sPhone">Seu WhatsApp</label><input id="sPhone" data-set="phone" type="tel" inputmode="tel" placeholder="(11) 99999-9999"></div>
           <div class="field"><label for="sColor">Cor da marca</label><input id="sColor" data-set="brandColor" type="color"></div>
+          <div class="field wide"><label for="sInsta">Seu Instagram (aparece no post antes/depois)</label><input id="sInsta" data-set="instagram" placeholder="@seuateliê"></div>
           <div class="field wide"><label for="sPix">Chave Pix (aparece no orçamento)</label><input id="sPix" data-set="pix" placeholder="CPF, e-mail, telefone ou chave aleatória"></div>
         </div>
       </div>
@@ -163,6 +197,28 @@
       </div>
 
       <div class="card">
+        <h2>Lembretes no celular</h2>
+        <p class="muted small">O app avisa sozinho no dia anterior e no dia da entrega, e lembra do backup semanal — mesmo com o app fechado.</p>
+        <div id="notifyBox"></div>
+      </div>
+
+      <div class="card">
+        <h2>Mensagens prontas</h2>
+        <p class="muted small">Textos para mandar no WhatsApp com um toque. Os dados do trabalho entram sozinhos.</p>
+        <div id="msgTplList" class="mini-list"></div>
+        <div class="row" style="margin-top:10px">
+          <button class="btn soft sm" data-act="msg-tpl-new"><i data-icon="plus"></i>Nova mensagem</button>
+          <button class="btn ghost sm" data-act="msg-tpl-reset">Restaurar padrão</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Modelos de serviço</h2>
+        <p class="muted small">Serviços que você faz sempre, já com horas e materiais. Crie pela tela do trabalho em <b>Salvar como modelo</b>.</p>
+        <div id="svcTplList" class="mini-list"></div>
+      </div>
+
+      <div class="card">
         <h2>Backup dos dados</h2>
         <p class="muted small">Os dados ficam salvos só neste aparelho. Faça backup com frequência e guarde o arquivo no Google Drive ou WhatsApp.</p>
         <p class="small" id="backupInfo"></p>
@@ -184,6 +240,10 @@
   <div class="dhead"><b id="jobTitle">Novo trabalho</b><button class="icon-btn" data-act="close" aria-label="Fechar">×</button></div>
   <div class="dbody">
     <input type="hidden" id="jobId">
+    <div id="tplRow" class="tpl-row hidden">
+      <label for="tplPick"><i data-icon="copy"></i>Começar de um modelo</label>
+      <select id="tplPick" class="input"></select>
+    </div>
     <div class="formgrid">
       <div class="field"><label for="jobName">Personagem / wig *</label><input id="jobName" placeholder="Ex.: personagem ou descrição"></div>
       <div class="field"><label for="jobType">Tipo de serviço</label><input id="jobType" list="typeList" placeholder="Estilização, corte, modelagem..."></div>
@@ -319,6 +379,52 @@
   <div class="dfoot"><button class="btn danger" data-act="delete-photo"><i data-icon="trash"></i>Excluir foto</button><button class="btn ghost" data-act="close">Fechar</button></div>
 </dialog>
 
+<!-- ===================== v2.1: MENSAGENS PRONTAS ===================== -->
+<dialog id="msgModal">
+  <div class="dhead"><b id="msgTitle">Mensagens prontas</b><button class="icon-btn" data-act="close" aria-label="Fechar">×</button></div>
+  <div class="dbody" id="msgBody"></div>
+  <div class="dfoot"><button class="btn ghost" data-act="go-msg-settings">Editar mensagens</button><button class="btn ghost" data-act="close">Fechar</button></div>
+</dialog>
+
+<dialog id="msgEditModal" class="narrow">
+  <div class="dhead"><b id="msgEditTitle">Mensagem</b><button class="icon-btn" data-act="close" aria-label="Fechar">×</button></div>
+  <div class="dbody">
+    <input type="hidden" id="meId">
+    <div class="formgrid">
+      <div class="field wide"><label for="meName">Nome da mensagem</label><input id="meName" placeholder="Ex.: Wig pronta"></div>
+      <div class="field wide"><label for="meStatus">Sugerir quando o status for</label><select id="meStatus"></select></div>
+      <div class="field wide"><label for="meText">Texto</label><textarea id="meText" rows="8"></textarea></div>
+    </div>
+    <p class="hint">Toque para inserir: <span id="meVars"></span></p>
+  </div>
+  <div class="dfoot">
+    <button class="btn danger" data-act="msg-tpl-del" id="meDelete"><i data-icon="trash"></i></button>
+    <button class="btn ghost" data-act="close">Cancelar</button>
+    <button class="btn primary" data-act="msg-tpl-save">Salvar</button>
+  </div>
+</dialog>
+
+<dialog id="chargesModal">
+  <div class="dhead"><b>Cobranças pendentes</b><button class="icon-btn" data-act="close" aria-label="Fechar">×</button></div>
+  <div class="dbody" id="chargesBody"></div>
+  <div class="dfoot"><button class="btn ghost" data-act="close">Fechar</button></div>
+</dialog>
+
+<dialog id="shopModal">
+  <div class="dhead"><b>Lista de compras</b><button class="icon-btn" data-act="close" aria-label="Fechar">×</button></div>
+  <div class="dbody" id="shopBody"></div>
+  <div class="dfoot">
+    <button class="btn ghost" data-act="shop-copy"><i data-icon="copy"></i>Copiar</button>
+    <button class="btn wa" data-act="shop-wa"><i data-icon="message"></i>WhatsApp</button>
+  </div>
+</dialog>
+
+<dialog id="newsModal" class="narrow">
+  <div class="dhead"><b>Novidades da versão <span id="newsVersion"></span> ✨</b><button class="icon-btn" data-act="close" aria-label="Fechar">×</button></div>
+  <div class="dbody" id="newsBody"></div>
+  <div class="dfoot"><button class="btn ghost" data-act="open-tutorial"><i data-icon="file"></i>Tutorial em PDF</button><button class="btn primary" data-act="close">Vamos lá!</button></div>
+</dialog>
+
 <datalist id="clientList"></datalist>
 <datalist id="typeList">
   <option value="Estilização completa"></option>
@@ -334,5 +440,6 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="app.js"></script>
+<script src="novidades.js"></script>
 </body>
 </html>

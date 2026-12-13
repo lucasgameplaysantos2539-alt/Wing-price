@@ -20,7 +20,7 @@ jobs:
       - name: Preparar pasta www
         run: |
           rm -rf www && mkdir -p www
-          cp -f index.html styles.css app.js sw.js manifest.webmanifest icon.svg www/
+          cp -f index.html styles.css app.js novidades.js sw.js manifest.webmanifest icon.svg www/
           cp -r icons www/
 
       - name: Instalar dependências
@@ -71,8 +71,9 @@ jobs:
         with:
           tag_name: v${{ env.VERSION }}-build${{ github.run_number }}
           name: WIG PRICE ${{ env.VERSION }} (build ${{ github.run_number }})
-          body: |
-            Baixe o arquivo **WIG-PRICE.apk** abaixo e instale no Android.
-            Link fixo da versão mais nova: https://github.com/${{ github.repository }}/releases/latest/download/WIG-PRICE.apk
-          files: WIG-PRICE.apk
+          # notas da versão (atualize docs/release-notes.md a cada versão)
+          body_path: docs/release-notes.md
+          files: |
+            WIG-PRICE.apk
+            docs/Tutorial-WIG-PRICE.pdf
           make_latest: true

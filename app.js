@@ -1,7 +1,7 @@
 /* WIG PRICE v2 — lógica do aplicativo (sem dependências) */
 'use strict';
 
-const APP_VERSION = '2.0.0';
+const APP_VERSION = '2.1.0';
 const KEY = 'wigprice_v2';
 const OLD_KEY = 'wigprice_v1';
 const STATUSES = ['Orçamento', 'Aguardando aprovação', 'Em produção', 'Concluído', 'Entregue', 'Cancelado'];
@@ -42,7 +42,14 @@ const ICONS = {
   calendar: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
   check: '<path d="M20 6 9 17l-5-5"/>',
   shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
-  arrow: '<path d="M5 12h14M12 5l7 7-7 7"/>'
+  arrow: '<path d="M5 12h14M12 5l7 7-7 7"/>',
+  // v2.1
+  chart: '<path d="M3 3v18h18"/><path d="M8 17v-5M13 17V8M18 17v-9"/>',
+  wallet: '<path d="M20 7H5a2 2 0 0 1 0-4h13v4"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1"/><path d="M17 14h.01"/>',
+  sparkle: '<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 3v4M17 5h4M5 17v4M3 19h4"/>',
+  copy: '<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
+  bell: '<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0"/>',
+  send: '<path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/>'
 };
 const ic = (name, cls = '') => `<svg class="i ${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[name] || ''}</svg>`;
 function hydrateIcons(root = document) {
@@ -96,13 +103,15 @@ function defaultSettings() {
     terms: '50% de sinal para iniciar e o restante na entrega.', validityDays: 7,
     payMethods: [{ name: 'Pix', fee: 0 }, { name: 'Dinheiro', fee: 0 }, { name: 'Cartão de débito', fee: 2 }, { name: 'Cartão de crédito', fee: 5 }],
     defaultPay: 'Pix', theme: 'auto', desiredIncome: 2000, fixedCosts: 0, hoursMonth: 80,
-    lastBackup: null, nextQuote: 1
+    lastBackup: null, nextQuote: 1,
+    // v2.1
+    instagram: '', msgTemplates: null, notifyOn: false, notifyHour: 9, seenVersion: ''
   };
 }
 
 /** Converte qualquer versão anterior (v1 ou backups) para o formato v2. */
 function migrate(x) {
-  const d = { version: 2, materials: [], jobs: [], clients: [], settings: defaultSettings() };
+  const d = { version: 2, materials: [], jobs: [], clients: [], templates: [], settings: defaultSettings() };
   if (!x || typeof x !== 'object') return d;
   const legacy = x.version !== 2;
   const s = x.settings || {};
@@ -121,6 +130,13 @@ function migrate(x) {
     price: Number(m.price) || 0, qty: Number(m.qty) || 0, unit: m.unit || 'un',
     stock: Number(m.stock) || 0, minStock: Number(m.minStock) || 0,
     unitCost: m.unitCost != null ? Number(m.unitCost) || 0 : (Number(m.qty) > 0 ? Number(m.price) / Number(m.qty) : 0)
+  }));
+
+  // v2.1: modelos de serviço
+  d.templates = (Array.isArray(x.templates) ? x.templates : []).filter(t => t && t.name).map(t => ({
+    id: t.id || uid(), name: String(t.name), type: t.type || '', difficulty: t.difficulty || 'Médio',
+    hours: Number(t.hours) || 0, extra: Number(t.extra) || 0, margin: Number(t.margin) || 0, notes: t.notes || '',
+    uses: Array.isArray(t.uses) ? t.uses : [], created: t.created || nowISO()
   }));
 
   d.clients = (Array.isArray(x.clients) ? x.clients : []).map(c => ({
@@ -336,6 +352,7 @@ function render() {
   renderDashboard(); renderJobs(); renderClients(); renderMaterials(); renderSettings();
   fillDatalists();
   if (el('detailModal').open && currentDetail) renderDetail(currentDetail);
+  if (typeof onRenderExtras === 'function') onRenderExtras(); // v2.1 (novidades.js)
 }
 
 function renderDashboard() {
@@ -627,6 +644,7 @@ function renderDetail(id) {
       <div><span>Dificuldade</span><b>${esc(j.difficulty)}</b></div>
     </div>
     ${c?.phone ? `<button class="btn wa sm" style="margin-top:10px" data-act="wa-client" data-id="${c.id}">${ic('message')}Conversar no WhatsApp</button>` : ''}
+    ${typeof detailQuick === 'function' ? detailQuick(j) : ''}
     <div class="timer-box">
       <div><span class="muted small">Tempo trabalhado</span><div class="clock" ${running ? `data-timer="${j.id}" data-base="${j.hours}"` : ''}>${running ? fmtClock(j.hours * 3600000 + Date.now() - j.timerStart) : fmtHours(j.hours)}</div></div>
       <button class="btn ${running ? 'primary' : 'soft'}" data-act="timer" data-id="${j.id}">${ic(running ? 'pause' : 'play')}${running ? 'Pausar' : 'Iniciar'}</button>
@@ -648,7 +666,8 @@ function renderDetail(id) {
     ${photos ? `<div class="photos">${photos}</div>` : '<p class="hint">Guarde a referência do personagem e o antes/depois — vira portfólio.</p>'}
     <h3 class="sub">Materiais (${money(j.materials)})</h3>
     ${j.uses.length ? `<div class="uses">${j.uses.map(u => `<div class="u"><div class="grow">${esc(u.name)}<div class="muted small">${fmtNum(u.qty)} ${esc(u.unit)}</div></div><span>${money(u.qty * u.unitCost)}</span></div>`).join('')}</div>` : '<p class="hint">Nenhum material lançado.</p>'}
-    <p class="hint">${j.stockApplied ? '✔ Materiais já descontados do estoque.' : 'Os materiais saem do estoque quando o trabalho entra em produção.'}</p>`;
+    <p class="hint">${j.stockApplied ? '✔ Materiais já descontados do estoque.' : 'Os materiais saem do estoque quando o trabalho entra em produção.'}</p>
+    ${typeof detailExtras === 'function' ? detailExtras(j) : ''}`;
   el('detailDelete').dataset.id = el('detailEdit').dataset.id = el('detailQuote').dataset.id = j.id;
   el('detailStatus').onchange = e => setStatus(j.id, e.target.value);
   el('detailBody').querySelectorAll('img[data-photo]').forEach(async img => {

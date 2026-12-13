@@ -1,8 +1,8 @@
 /* WIG PRICE — service worker
    Estratégia "rede primeiro": sempre tenta baixar a versão mais nova e,
    sem internet, usa a cópia guardada. Assim as atualizações chegam sozinhas. */
-const CACHE = 'wig-price-v2.0.0';
-const FILES = ['./', './index.html', './styles.css', './app.js', './manifest.webmanifest', './icon.svg',
+const CACHE = 'wig-price-v2.1.0';
+const FILES = ['./', './index.html', './styles.css', './app.js', './novidades.js', './manifest.webmanifest', './icon.svg',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png'];
 
 self.addEventListener('install', event => {

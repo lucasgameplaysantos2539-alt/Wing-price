@@ -2,6 +2,24 @@
 
 Aplicativo para precificar wigs e perucas de cosplay: custos de materiais, horas trabalhadas, orçamentos para clientes, pagamentos e estoque. Funciona offline e os dados ficam salvos no próprio aparelho.
 
+## Novidades da versão 2.1 ✨
+
+📖 **Tutorial completo em PDF:** [docs/Tutorial-WIG-PRICE.pdf](docs/Tutorial-WIG-PRICE.pdf) — também anexado em cada versão na página Releases:
+https://github.com/lucasgameplaysantos2539-alt/Wing-price/releases/latest/download/Tutorial-WIG-PRICE.pdf
+
+Feitas para economizar tempo no dia a dia (tudo que existia na 2.0 continua igual):
+- 💬 **Mensagens prontas no WhatsApp**: confirmar pedido, sinal recebido, andamento, wig pronta, lembrete de pagamento e pedir avaliação, com nome, valor, sinal, saldo, prazo e Pix preenchidos sozinhos. A mensagem certa para o status aparece como "Sugerida agora". Textos editáveis em Ajustes, com etiquetas como `{cliente}` e `{falta}`.
+- 🔔 **Lembretes no celular** (APK): entrega amanhã, entrega hoje, saldo pendente (repete toda semana até receber) e backup semanal, mesmo com o app fechado. Ative em Ajustes → Lembretes no celular.
+- 💰 **Cobranças**: toque em "A receber" no Início para ver quem falta pagar, cobrar no WhatsApp e marcar como recebido.
+- 📋 **Modelos de serviço** e **Duplicar trabalho**: salve um serviço com horas e materiais e comece o próximo orçamento a partir dele.
+- 🛒 **Lista de compras automática**: calcula o que comprar pelo estoque mínimo e pelo que os orçamentos em aberto vão usar, com total estimado; envie pelo WhatsApp.
+- 📊 **Relatórios**: faturamento e lucro mês a mês, valor médio, quanto você ganha de verdade por hora, serviços que mais dão lucro, melhores clientes, materiais que mais gastam e exportação para planilha (CSV).
+- 📸 **Post "antes e depois"** para o Instagram (1080×1350) com logo, nome do ateliê e @ (novo campo "Seu Instagram" em Ajustes).
+- 📅 **Pôr na agenda**: leva a data de entrega para o Google Agenda.
+- ✨ Tela de **Novidades** e atalhos na tela Início.
+
+As funções novas ficam no arquivo `novidades.js`; os dados novos (modelos e mensagens) entram no backup normalmente.
+
 ## Novidades da versão 2.0
 
 **Correções**
@@ -50,7 +68,7 @@ Cada envio para a branch `main` gera uma versão nova automaticamente na página
 ## Versão web (PWA)
 
 Publique estes arquivos juntos em uma hospedagem com HTTPS (por exemplo GitHub Pages):
-`index.html`, `styles.css`, `app.js`, `sw.js`, `manifest.webmanifest`, `icon.svg` e a pasta `icons/`.
+`index.html`, `styles.css`, `app.js`, `novidades.js`, `sw.js`, `manifest.webmanifest`, `icon.svg` e a pasta `icons/`.
 No Android, abra no Chrome → menu ⋮ → **Instalar app**.
 
 ## Estrutura
@@ -60,6 +78,8 @@ No Android, abra no Chrome → menu ⋮ → **Instalar app**.
 | `index.html` | Telas do aplicativo |
 | `styles.css` | Visual (cores, tema escuro, celular) |
 | `app.js` | Toda a lógica (cálculos, estoque, orçamentos, backup) |
+| `novidades.js` | Funções da versão 2.1 (mensagens, lembretes, cobranças, modelos, compras, relatórios, post) |
+| `docs/` | Tutorial em PDF e notas da versão |
 | `sw.js` | Funcionamento offline da versão web |
 | `icons/`, `icon.svg` | Ícones da versão web |
 | `assets/` | Ícone e tela de abertura usados para gerar o APK |
