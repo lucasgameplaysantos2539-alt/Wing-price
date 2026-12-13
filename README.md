@@ -38,10 +38,11 @@ Os dados da versão 1 são **convertidos automaticamente** na primeira abertura 
 
 ## Como baixar o APK (Android)
 
-1. No GitHub, abra a aba **Actions** do repositório.
-2. Clique na execução mais recente de **"Gerar APK"** (com ✅ verde).
-3. Lá embaixo, em **Artifacts**, baixe **WIG-PRICE-apk** (vem em um .zip) e extraia o arquivo `.apk`.
-4. Envie o APK para o celular e instale (talvez seja preciso permitir "instalar apps de fontes desconhecidas").
+**Link direto (público, sempre a versão mais nova):**
+https://github.com/lucasgameplaysantos2539-alt/Wing-price/releases/latest/download/WIG-PRICE.apk
+
+Abra o link no celular, baixe e instale (talvez seja preciso permitir "instalar apps de fontes desconhecidas").
+Cada envio para a branch `main` gera uma versão nova automaticamente na página **Releases**.
 
 > ⚠️ **Atualizando da versão 1 pelo APK:** o APK antigo foi assinado com outra chave, então o Android pode recusar a instalação por cima. Nesse caso: abra o app antigo → Configurações → **Exportar backup**, desinstale, instale o novo e use **Ajustes → Restaurar backup**.
 > A partir desta versão a chave de assinatura é fixa (`android-debug.keystore`), então as próximas atualizações instalam por cima sem perder dados.
